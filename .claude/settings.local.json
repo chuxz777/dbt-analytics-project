@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(curl -s http://127.0.0.1:3000/graphql -X POST -H \"Content-Type: application/json\" -d '{\"query\": \"{ repositoriesOrError { ... on RepositoryConnection { nodes { name pipelines { name } } } } }\" }')",
+      "Bash(pip list:*)",
+      "Bash(pip install:*)",
+      "Bash(pyenv versions:*)",
+      "Bash(winget install:*)",
+      "Bash(where python3.12)",
+      "Bash(where python:*)",
+      "Read(//c/Users/rojum/AppData/Local/Programs/Python/**)",
+      "Bash(C:/Users/rojum/.local/bin/python3.12.exe -m venv venv)",
+      "Bash(C:/Users/rojum/.local/bin/python3.12.exe:*)",
+      "Bash(venv/Scripts/python.exe:*)",
+      "Bash(venv/Scripts/dbt.exe:*)",
+      "Bash(venv/Scripts/pip.exe install:*)",
+      "Bash(venv/Scripts/dagster-webserver.exe:*)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill:*)",
+      "Bash(cmd.exe:*)",
+      "Bash(findstr :3000)",
+      "Bash(tskill 1648)",
+      "Bash(../venv/Scripts/python.exe -c \"from dbt.cli.main import cli; cli\\(['seed', '--profiles-dir', '.']\\)\")",
+      "Bash(tskill 30544)",
+      "Bash(./venv/Scripts/python.exe:*)",
+      "Bash(C:/Users/rojum/OneDrive/Documents/GitHub/dbt-002/venv/Scripts/python.exe:*)",
+      "Bash(ls -la README*)",
+      "Bash(findstr :8888)",
+      "Bash(gh:*)"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+status_code,status_name,status_description,is_active
+PENDING,Pending,Order is pending,1
+PROCESSING,Processing,Order is being processed,1
+SHIPPED,Shipped,Order has been shipped,1
+DELIVERED,Delivered,Order has been delivered,1
+CANCELLED,Cancelled,Order was cancelled,0
+REFUNDED,Refunded,Order was refunded,0

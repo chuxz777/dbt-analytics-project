@@ -1,0 +1,5 @@
+region_id,region_name,country,currency,timezone
+1,North America,US,USD,America/New_York
+2,Europe,DE,EUR,Europe/Berlin
+3,Asia Pacific,JP,JPY,Asia/Tokyo
+4,Latin America,BR,BRL,America/Sao_Paulo

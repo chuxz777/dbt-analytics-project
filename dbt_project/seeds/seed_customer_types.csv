@@ -1,0 +1,4 @@
+customer_type_id,customer_type_name,description,created_at
+1,Enterprise,High-value enterprise customers,2024-01-01
+2,SMB,Small and medium business customers,2024-01-01
+3,Individual,Individual consumers,2024-01-01

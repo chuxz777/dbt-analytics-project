@@ -1,0 +1,11 @@
+dagster==1.13.0
+dagster-webserver==1.13.0
+dbt-core>=1.10.0
+dbt-duckdb>=1.10.0
+duckdb>=1.0.0
+pandas>=2.0.0
+
+# Jupyter notebook for data exploration
+jupyter>=1.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0

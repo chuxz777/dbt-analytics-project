@@ -1,0 +1,15 @@
+version: 2
+
+macros:
+  - name: cents_to_dollars
+    description: Converts cents to dollars
+    arguments:
+      - name: column_name
+        type: string
+        description: The column containing cents value
+  - name: format_date
+    description: Formats date to standard format
+    arguments:
+      - name: date_column
+        type: string
+        description: The date column to format

@@ -1,0 +1,27 @@
+version: 2
+
+seeds:
+  - name: seed_customer_types
+    description: Lookup table for customer types
+    columns:
+      - name: customer_type_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_type_name
+        tests:
+          - not_null
+  - name: seed_regions
+    description: Lookup table for regions
+    columns:
+      - name: region_id
+        tests:
+          - unique
+          - not_null
+  - name: seed_order_status
+    description: Lookup table for order statuses
+    columns:
+      - name: status_code
+        tests:
+          - unique
+          - not_null

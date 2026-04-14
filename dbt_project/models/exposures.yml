@@ -1,0 +1,27 @@
+version: 2
+
+exposures:
+  - name: customer_analytics_dashboard
+    label: Customer Analytics Dashboard
+    type: dashboard
+    maturity: high
+    url: https://analytics.company.com/customers
+    description: Dashboard displaying customer metrics and order history
+    depends_on:
+      - ref('dim_customers')
+      - ref('fct_orders')
+    owner:
+      name: Analytics Team
+      email: analytics@company.com
+
+  - name: monthly_report
+    label: Monthly Business Report
+    type: analysis
+    maturity: medium
+    description: Monthly business performance report
+    depends_on:
+      - ref('dim_customers')
+      - ref('fct_orders')
+    owner:
+      name: Business Intelligence
+      email: bi@company.com

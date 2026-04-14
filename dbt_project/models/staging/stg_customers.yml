@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Staged customer data from raw customers
+    columns:
+      - name: customer_id
+        description: Primary key for customers
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: Customer first name
+      - name: last_name
+        description: Customer last name
+      - name: email
+        description: Customer email
+        tests:
+          - not_null
+          - unique
+      - name: signup_date
+        description: When the customer signed up
+      - name: status
+        description: Customer status

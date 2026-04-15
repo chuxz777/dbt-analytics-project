@@ -2,23 +2,94 @@ version: 2
 
 models:
   - name: stg_customers
-    description: Staged customer data from raw customers
+    description: Staged customer data from raw customers with Great Expectations-style tests
     columns:
       - name: customer_id
-        description: Primary key for customers
+        description: Unique identifier for the customer
         tests:
-          - unique
           - not_null
+          - unique
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 1
+                max_value: 100000
+                strictly: false
+
+      - name: email
+        description: Customer email address
+        tests:
+          - not_null
+          - unique
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+                row_condition: "email is not null"
+          - dbt_expectations.expect_column_values_to_not_match_regex:
+              arguments:
+                regex: "temp|temporary|test"
+                row_condition: "email is not null"
+
       - name: first_name
         description: Customer first name
-      - name: last_name
-        description: Customer last name
-      - name: email
-        description: Customer email
         tests:
           - not_null
-          - unique
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 2
+                max_value: 50
+                row_condition: "first_name is not null"
+              config:
+                severity: warn
+
+      - name: last_name
+        description: Customer last name
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 2
+                max_value: 50
+                row_condition: "last_name is not null"
+              config:
+                severity: warn
+
       - name: signup_date
-        description: When the customer signed up
+        description: Date when customer signed up
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              arguments:
+                column_type: date
+          - dbt_expectations.expect_row_values_to_have_recent_data:
+              arguments:
+                datepart: day
+                interval: 365
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: "'2020-01-01'"
+                max_value: "'2030-12-31'"
+                row_condition: "signup_date is not null"
+
       - name: status
         description: Customer status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['active', 'inactive', 'pending', 'suspended']
+          - dbt_expectations.expect_column_most_common_value_to_be_in_set:
+              arguments:
+                value_set: ['active', 'inactive']
+                top_n: 2
+
+    tests:
+      - dbt_expectations.expect_table_row_count_to_equal_other_table:
+          arguments:
+            compare_model: ref('raw_customers')
+            factor: 1
+          config:
+            severity: warn
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+            max_value: 10000
